@@ -107,7 +107,7 @@ p{font-size:1.05rem;line-height:1.6;color:var(--muted);}
 #g3info{font-family:var(--ftitle);font-size:.9rem;color:var(--muted);margin:4px 0;}
 #g3tbar{height:6px;background:rgba(255,255,255,.07);border-radius:3px;overflow:hidden;margin:6px 0;}
 #g3tfill{height:100%;background:var(--p);border-radius:3px;width:100%;transition:width .1s linear;}
-/* G4 MEMORY */
+/* G4 */
 #g4cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0;}
 .mcard{height:76px;border-radius:12px;cursor:pointer;
   position:relative;transform-style:preserve-3d;transition:transform .4s;user-select:none;}
@@ -195,6 +195,8 @@ function changeFontSize(d){
   <button class="btn btn-g" onclick="closeLvl()">Nastavi misiju!</button>
 </div>
 
+/* Početni ekran */
+
 <div class="screen" id="screen-home">
   <div style="font-size:5rem;margin-bottom:10px;animation:bounce 2s ease infinite alternate;">&#128640;</div>
   <h1>Svemirski Istraživač</h1>
@@ -203,19 +205,21 @@ function changeFontSize(d){
   </p>
   <p style="margin:12px 0 16px;color:var(--muted);font-size:.95rem;">Odaberi težinu:</p>
   <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
-    <button class="btn btn-p" onclick="setDiff('lako');goSelect()" style="font-size:1.05rem;padding:14px 32px;">
+    <button class="btn btn-p" onclick="setDiff('lako');goSelect()" style="padding:14px 32px;">
       &#11088; Lako
     </button>
-    <button class="btn btn-s" onclick="setDiff('tesko');goSelect()" style="font-size:1.05rem;padding:14px 32px;">
+    <button class="btn btn-s" onclick="setDiff('tesko');goSelect()" style="padding:14px 32px;">
       &#128640; Te&#353;ko
     </button>
   </div>
   <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px;">
-    <button class="btn btn-s" id="soundbtn" onclick="window.soundOff=!window.soundOff;this.textContent=window.soundOff?'🔇 Zvuk: OFF':'🔊 Zvuk: ON'" style="font-size:.95rem;padding:10px 24px;">🔊 Zvuk: ON</button>
-    <button class="btn btn-s" onclick="changeFontSize(-1)" style="font-size:1rem;padding:10px 20px;">A−</button>
-    <button class="btn btn-s" onclick="changeFontSize(1)" style="font-size:1rem;padding:10px 20px;">A+</button>
+    <button class="btn btn-s" id="soundbtn" onclick="window.soundOff=!window.soundOff;this.textContent=window.soundOff?'🔇 Zvuk: OFF':'🔊 Zvuk: ON'" style="padding:10px 24px;">🔊 Zvuk: ON</button>
+    <button class="btn btn-s" onclick="changeFontSize(-1)" style="padding:10px 20px;">A−</button>
+    <button class="btn btn-s" onclick="changeFontSize(1)" style="padding:10px 20px;">A+</button>
   </div>
 </div>
+
+/* Odabir igre */
 
 <div class="screen hidden" id="screen-select">
   <h2>Odaberi igru</h2>
@@ -231,6 +235,8 @@ function changeFontSize(d){
     <div class="gcard" onclick="startGame(6)"><div class="ico">&#128292;</div><div class="ttl">Zapamti Slova</div><div class="sub">Ponovi niz slova</div></div>
   </div>
 </div>
+
+/* G1 style */
 
 <div class="screen hidden" id="screen-g1">
   <div class="card">
@@ -256,6 +262,8 @@ function changeFontSize(d){
   </div>
 </div>
 
+/* G2 style */
+
 <div class="screen hidden" id="screen-g2">
   <div class="card">
     <h2>Zapamti Boje</h2>
@@ -278,6 +286,8 @@ function changeFontSize(d){
   </div>
 </div>
 
+/* G3 style */
+
 <div class="screen hidden" id="screen-g3">
   <div class="card" style="max-width:660px;">
     <h2>Samo Crveno!</h2>
@@ -299,6 +309,8 @@ function changeFontSize(d){
   </div>
 </div>
 
+/* G4 style */
+
 <div class="screen hidden" id="screen-g4">
   <div class="card">
     <h2>Svemirski Memory</h2>
@@ -318,6 +330,8 @@ function changeFontSize(d){
     <div id="g4sw" style="margin-top:14px;"><button class="btn btn-p" onclick="g4Start()">Kreni!</button></div>
   </div>
 </div>
+
+/* G5 style */
 
 <div class="screen hidden" id="screen-g5">
   <div class="card">
@@ -343,6 +357,8 @@ function changeFontSize(d){
   </div>
 </div>
 
+/* G6 style */
+
 <div class="screen hidden" id="screen-g6">
   <div class="card">
     <h2>Zapamti Slova</h2>
@@ -364,6 +380,8 @@ function changeFontSize(d){
   </div>
 </div>
 
+/* zavrsni style */
+
 <div class="screen hidden" id="screen-end">
   <div class="card">
     <div style="font-size:4rem;margin-bottom:8px;">&#127942;</div>
@@ -375,6 +393,8 @@ function changeFontSize(d){
     <button class="btn btn-g" onclick="goSelect()">Igraj opet!</button>
   </div>
 </div>
+
+/* raketa */
 
 <script>
 var totalStars=0,levelStars=0,pendingLvlUp=false;
@@ -495,7 +515,7 @@ function endGame(){
   showScreen('screen-end');
 }
 
-/* ── G1 PRONADI PAR ── */
+/* G1 */
 var g1data=[
   {e:'☀️',w:'SUNCE',l:'S',x:['M','T'],xh:['C','Š']},
   {e:'🌙',w:'MJESEC',l:'M',x:['S','K'],xh:['N','B']},
@@ -562,7 +582,7 @@ function checkG1(l,q,el){
   }
 }
 
-/* ── G2 BOJE SVEMIR ── */
+/* G2 */
 var g2cols=[
   {n:'Crvena',cls:'orb-r',hex:'#f76c6c'},
   {n:'Plava',cls:'orb-b',hex:'#5b8cf7'},
@@ -665,7 +685,7 @@ function g2click(idx){
   }
 }
 
-/* ── G3 SAMO CRVENO ── */
+/* G3 */
 var g3iv=null,g3to=null,g3h=0,g3m=0,g3run=false,g3rafId=null,g3dur=15000,g3target=5,g3redSeen=0;
 function pickColor(){
   var reds=[{style:'background:#f76c6c',isRed:true}];
@@ -755,7 +775,7 @@ function spawnG3(){
   })(performance.now());
 }
 
-/* ── G4 MEMORY ── */
+/* G4 */
 var g4emojisAll=['🚀','⭐','🌙','🪐','☀️','👾','🌌','🛸'];
 var g4flip1=null,g4matched=0,g4lock=false,g4emojis=[];
 function initG4(){
@@ -804,7 +824,7 @@ function g4Flip(card){
   }
 }
 
-/* ── G5 STOP GO ── */
+/* G5 */
 var g5c=0,g5w=0,g5round=0,g5total=8,g5active=false,g5isGo=false,g5to=null,g5run=false;
 function initG5(){
   g5c=0;g5w=0;g5round=0;g5active=false;g5isGo=false;g5run=false;
@@ -868,7 +888,7 @@ function g5Finish(){
   setTimeout(function(){endGame();checkLvlUp();},2000);
 }
 
-/* ── G6 ZAPAMTI SLOVA ── */
+/* G6 */
 var G6ABC='ABCDEFGHIJKLMNOPRSTUVZ'.split('');
 var G6Similar={'A':['Ä','H'],'B':['P','D'],'C':['G','S'],'D':['B','O'],'E':['F','L'],'F':['T','E'],'G':['C','O'],'H':['N','M'],'I':['J','L'],'J':['I','L'],'K':['X','H'],'L':['I','J'],'M':['N','H'],'N':['M','H'],'O':['D','G'],'P':['B','R'],'R':['B','P'],'S':['C','Z'],'T':['F','I'],'U':['V','N'],'V':['U','W'],'Z':['S','Ž']};
 var g6seq=[],g6inp=[],g6round=0,g6total=5,g6showing=false;
